@@ -188,21 +188,25 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
 
     const isLocalhost = location.hostname === "localhost";
-    const PROJECTS_BASE_URL = isLocalhost ? "http://localhost:63342" : "https://bread-005.github.io";
-    const projectFolderByButtonId = {
-        "clocktower-homebrew-collection-button": "clocktower-homebrew-collection",
-        "grimoire-of-lies-button": "grimoire-of-lies",
-        "rock-paper-scissors-advanced-button": "rps-advanced",
-        "der-dummste-fliegt-button": "der-dummste-fliegt"
-    };
 
-    for (const [idButton, folder] of Object.entries(projectFolderByButtonId)) {
-        document.getElementById(idButton).addEventListener("click", () => {
+    const projects = [
+        {local: "clocktower-homebrew-collection", public: "Clocktower-Homebrew-Collection"},
+        {local: "grimoire-of-lies", public: "Grimoire-of-Lies"},
+        {local: "rps-advanced", public: "rock-paper-scissors-advanced"},
+        {local: "der-dummste-fliegt", public: "der-dummste-fliegt"}
+    ]
+
+    for (const project of projects) {
+        document.getElementById(project.local + "-button").addEventListener("click", () => {
             if (storage.isGuest) {
                 return;
             }
 
-            window.location = `${PROJECTS_BASE_URL}/${folder}/index.html`;
+            if (isLocalhost) {
+                window.location = "http://localhost:63342/" + project.local + "/index.html";
+            } else {
+                window.location = "https://bread-005.github.io/" + project.public + "/index.html";
+            }
         });
     }
 
