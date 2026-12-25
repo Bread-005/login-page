@@ -57,17 +57,65 @@ button:hover {
     }
 
     .input-row {
-        margin: 2px;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        margin: 0.4rem 0;
+
+        label {
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .password-wrapper {
+            position: relative;
+
+            input {
+                padding-right: 2.5rem;
+            }
+        }
+
+        .toggle-password {
+            position: absolute;
+            top: 50%;
+            right: 0.5rem;
+            transform: translateY(-50%);
+            margin: 0;
+            padding: 0.25rem;
+            color: #8c839e;
+            background: none;
+            border: none;
+
+            &:hover {
+                color: #2b2733;
+                background: none;
+            }
+        }
 
         input {
-            height: 1rem;
+            box-sizing: border-box;
+            width: min(18rem, 80vw);
+            padding: 0.6rem 0.8rem;
+            font-family: inherit;
             font-size: 1rem;
+            color: #2b2733;
+            background: #f4f2f7;
+            border: 2px solid #8c839e;
+            border-radius: 0.5rem;
+            outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
+
+            &:focus {
+                border-color: lightblue;
+                box-shadow: 0 0 0 3px rgba(173, 216, 230, 0.5);
+            }
         }
     }
 
-    #login-page-login-button {
+    .button-div {
         display: flex;
-        justify-content: center;
+        flex-direction: column;
+        align-items: center;
     }
 
     .redirect-div {
@@ -79,6 +127,72 @@ button:hover {
         &.visible {
             display: grid;
         }
+    }
+}
+
+#login-form {
+    display: contents;
+}
+
+#logout-button {
+    position: fixed;
+    top: 3rem;
+    right: 1rem;
+}
+
+#logged-in-info {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    color: white;
+}
+
+#toast-container {
+    position: fixed;
+    top: 6.5rem;
+    right: 1rem;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.toast {
+    position: relative;
+    overflow: hidden;
+    padding: 0.7rem 1rem;
+    color: white;
+    background: #b3424a;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    animation: toast-in 0.2s ease-out;
+}
+
+.toast.success {
+    background: #3f8f5a;
+}
+
+.toast::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 4px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.7);
+    animation: toast-progress var(--toast-duration) linear forwards;
+}
+
+@keyframes toast-progress {
+    to {
+        width: 0;
+    }
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateX(1rem);
     }
 }
 
@@ -96,6 +210,12 @@ button:hover {
         height: 150px;
         object-fit: contain;
     }
+}
+
+.redirect-div.guest .project-link {
+    filter: grayscale(1);
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 @media (max-width: 480px) {

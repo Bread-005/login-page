@@ -5,6 +5,7 @@
     <meta name="viewport"
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="referrer" content="no-referrer">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" crossorigin="anonymous" href="https://core.ontavio.de/font-awesome/6.4.0/css/all.min.css"/>
@@ -12,13 +13,22 @@
 </head>
 <body>
 
+    <div id="toast-container"></div>
+
+    <button id="logout-button" style="display: none;">
+        <i class="fa-solid fa-arrow-left"></i> Log out
+    </button>
+
+    <div id="logged-in-info"style="display: none;"></div>
+
     <div id="loading-screen" class="loading-screen">
         <div class="spinner"></div>
         <p>Waiting for server ...</p>
     </div>
 
     <div class="login" style="display: none;">
-        <h1>Login Page</h1>
+        <h1 id="page-title">Login Page</h1>
+        <div id="login-form">
         <div class="input-div">
             <div class="input-row">
                 <label for="username-input">Enter Username</label>
@@ -26,14 +36,29 @@
             </div>
             <div class="input-row">
                 <label for="password-input">Enter Password</label>
-                <input id="password-input" type="password">
+                <div class="password-wrapper">
+                    <input id="password-input" type="password">
+                    <button type="button" class="toggle-password" aria-label="Show password">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
             </div>
             <div id="confirm-password-row" class="input-row">
                 <label for="confirm-password-input">Confirm Password</label>
-                <input id="confirm-password-input" type="password">
+                <div class="password-wrapper">
+                    <input id="confirm-password-input" type="password">
+                    <button type="button" class="toggle-password" aria-label="Show password">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
             </div>
         </div>
-        <button id="login-page-login-button">Login / Sign Up</button>
+        <div class="button-div">
+            <button id="login-page-login-button">Login as User</button>
+            <button id="login-page-guest-button">Login as Guest</button>
+            <button id="login-page-register-button">Register new User</button>
+        </div>
+        </div>
         <p id="login-message"></p>
         <div class="redirect-div">
             <div id="clocktower-homebrew-collection-button" class="project-link">
