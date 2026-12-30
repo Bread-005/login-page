@@ -55,6 +55,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     loadingScreen.style.display = "none";
     loginContainer.style.display = "flex";
 
+    if (storage.name && !storage.isGuest && !await sessionMatchesUser()) {
+        await clearSession();
+    }
+
     if (storage.name) {
         showLoggedIn(storage.name);
         loginMessage.textContent = storage.message;
@@ -230,6 +234,20 @@ document.addEventListener("DOMContentLoaded", async () => {
             body: JSON.stringify({name})
         });
         return response.json();
+    }
+
+    async function sessionMatchesUser() {
+        if (!storage.token) {
+            return false;
+        }
+
+        const response = await fetch(API_URL + '/session/verify', {
+            method: "POST",
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({token: storage.token})
+        });
+        const session = await response.json();
+        return session.isValid && session.name === storage.name;
     }
 
     async function deleteSession(token) {
