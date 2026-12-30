@@ -191,14 +191,14 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const projects = [
         {local: "clocktower-homebrew-collection", public: "Clocktower-Homebrew-Collection"},
-        {local: "grimoire-of-lies", public: "Grimoire-of-Lies"},
+        {local: "grimoire-of-lies", public: "Grimoire-of-Lies", isGuestAllowed: true},
         {local: "rps-advanced", public: "rock-paper-scissors-advanced"},
         {local: "der-dummste-fliegt", public: "der-dummste-fliegt"}
     ]
 
     for (const project of projects) {
         document.getElementById(project.local + "-button").addEventListener("click", () => {
-            if (storage.isGuest) {
+            if (storage.isGuest && !project.isGuestAllowed) {
                 return;
             }
 

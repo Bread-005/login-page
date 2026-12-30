@@ -212,7 +212,7 @@ button:hover {
     }
 }
 
-.redirect-div.guest .project-link {
+.redirect-div.guest .project-link:not(.guest-allowed) {
     filter: grayscale(1);
     opacity: 0.5;
     cursor: not-allowed;
