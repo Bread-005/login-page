@@ -197,7 +197,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         {local: "clocktower-homebrew-collection", public: "Clocktower-Homebrew-Collection"},
         {local: "grimoire-of-lies", public: "Grimoire-of-Lies", isGuestAllowed: true},
         {local: "rps-advanced", public: "rock-paper-scissors-advanced"},
-        {local: "der-dummste-fliegt", public: "der-dummste-fliegt"}
+        {local: "der-dummste-fliegt", public: "der-dummste-fliegt", isGuestAllowed: true}
     ]
 
     for (const project of projects) {
